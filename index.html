@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Umur</title>
+    <style>
+        *,
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+        }
+
+        .isi {
+            margin: 0 auto;
+            width: 70%;
+            height: 70%;
+            background-color: rgb(229, 220, 220);
+            border-radius: 10px;
+            box-shadow: #f0f0f0 0px 7px 29px 0px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h2 {
+            text-align: center;
+            padding: 20px;
+        }
+
+        label {
+            text-align: center;
+            font-size: 18px;
+            padding: 10px;
+            font-weight: 500;
+        }
+
+        #birthday {
+            display: block;
+            margin: 0 auto;
+            padding: 10px;
+            width: 70%;
+            border-radius: 5px;
+            border: 1px solid gray;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .btn {
+            display: block;
+            margin: 30px auto;
+            padding: 10px 20px;
+            background-color: black;
+            color: white;
+            width: 50%;
+            border-radius: 15px;
+            border: none;
+        }
+
+        .btn:hover {
+            width: 55%;
+            height: 45px;
+            cursor: pointer;
+            transition: ease-in-out 0.3s;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="isi">
+            <h2>CEK UMUR LO BROOO</h2>
+            <label>masukan tahun kelahiran anda</label>
+            <input id="birthday" type="number" placeholder="contoh 1999" />
+            <button class="btn" id="check-button" onclick="checkResult()">CEK</button>
+            <h4 id="result"></h4>
+        </div>
+
+    </div>
+
+
+    <script>
+
+
+        function checkResult() {
+            const birthdayInput = document.getElementById('birthday');
+            const birthday = birthdayInput.value;
+            const checkButton = document.getElementById('check-button');
+            const result = document.getElementById('result');
+            const now = new Date().getFullYear(); // bernilai tahun sekarang
+            const age = now - birthday;
+            if (age >= 0 && birthday !== '') {
+                result.innerHTML = `umur lo sekarang ${age} tahun`;
+            } else{
+                alert('tahun lahir tidak valid silakan masukan tahun lahir yang benar');
+            }
+        }
+    </script>
+</body>
+
+</html>
